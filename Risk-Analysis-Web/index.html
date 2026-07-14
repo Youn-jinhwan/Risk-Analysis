@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSR 4M 위험성평가 시스템</title>
+    <meta name="description" content="DSR주식회사 4M 위험성평가 웹 시스템 - ISO 기반 위험성평가 관리">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <h2>DSR 위험성평가</h2>
+                        <span class="sub">4M Risk Assessment</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <label class="section-label"><i class="fa-solid fa-calendar-days"></i> 평가 연도</label>
+                <select id="yearSelect" class="year-select">
+                    <option value="2030">2030년</option>
+                    <option value="2029">2029년</option>
+                    <option value="2028">2028년</option>
+                    <option value="2027">2027년</option>
+                    <option value="2026">2026년</option>
+                    <option value="2025">2025년</option>
+                    <option value="2024">2024년</option>
+                    <option value="2023">2023년</option>
+                    <option value="2022">2022년</option>
+                    <option value="2021">2021년</option>
+                </select>
+                <button id="copyPrevYearBtn" class="btn btn-add-block" style="margin-top: 8px; font-size: 0.82rem; padding: 6px 12px; width: 100%; border-radius: 6px; background: rgba(30, 41, 59, 0.7); color: white; border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <i class="fa-solid fa-copy"></i> 전년도 데이터 복사
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebarNav">
+                <button class="nav-btn active" data-target="sec-1" data-title="1. 위험성 평가 문서목록">
+                    <i class="fa-solid fa-list-check"></i> 문서목록
+                </button>
+                <button class="nav-btn" data-target="sec-2" data-title="2. 위험요인 자기관리">
+                    <i class="fa-solid fa-user-shield"></i> 위험요인 자기관리
+                </button>
+                <button class="nav-btn" data-target="sec-3" data-title="3. 안전보건상 위험 정보">
+                    <i class="fa-solid fa-triangle-exclamation"></i> 위험 정보
+                </button>
+                <button class="nav-btn" data-target="sec-4" data-title="4. 위험성 평가서">
+                    <i class="fa-solid fa-clipboard-check"></i> 위험성 평가서
+                </button>
+                <button class="nav-btn" data-target="sec-5" data-title="5. 개선대책">
+                    <i class="fa-solid fa-screwdriver-wrench"></i> 개선대책
+                </button>
+                <button class="nav-btn" data-target="sec-6" data-title="6. 참석인원명부">
+                    <i class="fa-solid fa-users"></i> 참석인원명부
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="exportCurrentBtn" class="export-btn outline"><i class="fa-solid fa-file-arrow-down"></i> 현재 섹션 PDF</button>
+                <button id="exportAllBtn" class="export-btn primary"><i class="fa-solid fa-file-pdf"></i> 전체 보고서 PDF</button>
+            </div>
+        </aside>
+
+        <!-- Mobile Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <button id="mobileMenuBtn" class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+                <h1 id="currentSectionTitle">1. 위험성 평가 문서목록</h1>
+                <div class="header-year-badge" id="headerYearBadge">2025년</div>
+            </header>
+
+            <div class="content-wrapper" id="contentWrapper">
+
+                <!-- Section 1: 문서목록 -->
+                <section id="sec-1" class="page-section active">
+                    <div class="card glass">
+                        <div class="card-top">
+                            <div class="doc-info">
+                                <span>작성부서: <strong>총무관리팀</strong></span>
+                                <span>제정일자: <strong>2018.09.01</strong></span>
+                            </div>
+                        </div>
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-folder-open"></i> 문 서 목 록</h2>
+                            <button class="btn btn-add" onclick="app.addDocRow()"><i class="fa-solid fa-plus"></i> 문서 추가</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="table-sec1">
+                                <thead>
+                                    <tr>
+                                        <th class="col-no">번호</th>
+                                        <th>문 서 명</th>
+                                        <th class="col-mid">개정번호</th>
+                                        <th class="col-mid">개정일자</th>
+                                        <th>비 고</th>
+                                        <th class="col-action">관리</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-sec1"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: 위험요인 자기관리 -->
+                <section id="sec-2" class="page-section">
+                    <div id="sec2-container">
+                        <!-- 사업장별 카드가 동적으로 추가됨 -->
+                    </div>
+                    <button class="btn btn-add-block" onclick="app.addCompany()"><i class="fa-solid fa-building-circle-arrow-right"></i> 사업장 추가</button>
+                </section>
+
+                <!-- Section 3: 안전보건상 위험 정보 -->
+                <section id="sec-3" class="page-section">
+                    <div id="sec3-container"></div>
+                    <button class="btn btn-add-block" onclick="app.addProcessInfo()"><i class="fa-solid fa-plus"></i> 공정 추가</button>
+                </section>
+
+                <!-- Section 4: 위험성 평가서 -->
+                <section id="sec-4" class="page-section">
+                    <div id="sec4-container"></div>
+                    <button class="btn btn-add-block" onclick="app.addAssessmentDoc()"><i class="fa-solid fa-plus"></i> 평가 문서 추가</button>
+                </section>
+
+                <!-- Section 5: 개선대책 -->
+                <section id="sec-5" class="page-section">
+                    <div class="card glass">
+                        <div class="card-top">
+                            <div class="doc-info">
+                                <span>작성일자: <strong><input type="text" id="sec5-date" class="inline-input" value="2025.12.10"></strong></span>
+                            </div>
+                        </div>
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-screwdriver-wrench"></i> 개선실행 계획서</h2>
+                            <button class="btn btn-add" onclick="app.addImprovementRow()"><i class="fa-solid fa-plus"></i> 대책 추가</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table assessment-table" id="table-sec5">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2" class="col-no">순번</th>
+                                        <th rowspan="2">평가대상</th>
+                                        <th rowspan="2">위험발생 상황 및 결과</th>
+                                        <th colspan="3">현재위험성</th>
+                                        <th rowspan="2">감소대책</th>
+                                        <th rowspan="2" class="col-mid">완료일<br>(예정일)</th>
+                                        <th colspan="3">개선후 위험성</th>
+                                        <th rowspan="2">비고</th>
+                                        <th rowspan="2" class="col-action">관리</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="col-sm">가능성</th>
+                                        <th class="col-sm">중대성</th>
+                                        <th class="col-sm">위험성</th>
+                                        <th class="col-sm">가능성</th>
+                                        <th class="col-sm">중대성</th>
+                                        <th class="col-sm">위험성</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-sec5"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: 참석인원명부 -->
+                <section id="sec-6" class="page-section">
+                    <div class="card glass">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-users"></i> 참석인원명부 (위험성평가 회의)</h2>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn btn-primary" onclick="app.syncEvaluators()"><i class="fa-solid fa-sync"></i> 평가자 자동 등록</button>
+                                <button class="btn btn-add" onclick="app.addAttendeeRow()"><i class="fa-solid fa-user-plus"></i> 참석자 추가</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="table-sec6">
+                                <thead>
+                                    <tr>
+                                        <th class="col-no">No.</th>
+                                        <th>소속/사업장</th>
+                                        <th>직책</th>
+                                        <th>성명</th>
+                                        <th class="col-sig">서명</th>
+                                        <th class="col-action">관리</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-sec6"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Signature Modal -->
+                    <div id="signatureModal" class="modal">
+                        <div class="modal-content glass">
+                            <div class="modal-header">
+                                <h3><i class="fa-solid fa-signature"></i> 서명</h3>
+                                <button class="close-btn" onclick="app.closeSignatureModal()"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div class="modal-body">
+                                <p id="sig-person-name"></p>
+                                <canvas id="signaturePad" width="400" height="200"></canvas>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" onclick="app.clearSignature()"><i class="fa-solid fa-eraser"></i> 지우기</button>
+                                <button class="btn btn-primary" onclick="app.saveSignature()"><i class="fa-solid fa-check"></i> 저장</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    <script src="data.js"></script>
+    <script src="data_sec3.js"></script>
+    <script src="data_sec4.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
